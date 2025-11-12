@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El Sombrero Mexicano — Restaurante</title>
+  <meta name="description" content="El Sombrero Mexicano - Sabores auténticos de México. Menú, reservas y contacto." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --verde:#006847;
+      --rojo:#ce1126;
+      --dorado:#d4af37;
+      --bg:#fff6ec;
+    }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg); color: #222; font-family: 'Montserrat', sans-serif; }
+    h1,h2,h3 { font-family: 'Lora', serif; }
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1 }
+      70% { transform: scale(1.08); opacity: .8 }
+      100% { transform: scale(1); opacity: 1 }
+    }
+    /* small glass shadow used across cards */
+    .card-shadow { box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    /* mobile menu backdrop */
+    .backdrop-blur { backdrop-filter: blur(4px); }
+  </style>
+</head>
+
+<body class="antialiased leading-relaxed">
+
+  <!-- NAVBAR -->
+  <header class="fixed inset-x-0 top-0 z-40 bg-white/80 backdrop-blur border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=600&auto=format&fit=crop" alt="logo" class="h-10 w-10 rounded-full object-cover shadow-md" />
+          <div>
+            <div class="font-bold text-lg text-[var(--verde)]">El Sombrero Mexicano</div>
+            <div class="text-xs text-gray-500 -mt-1">Sabores auténticos de México</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#menu" class="hover:text-[var(--dorado)]">Menú</a>
+          <a href="#destacados" class="hover:text-[var(--dorado)]">Destacados</a>
+          <a href="#reservas" class="hover:text-[var(--dorado)]">Reservas</a>
+          <a href="#ubicacion" class="hover:text-[var(--dorado)]">Ubicación</a>
+          <a href="#contacto" class="hover:text-[var(--dorado)]">Contacto</a>
+          <button id="cta-desktop" class="ml-2 px-4 py-2 rounded-md bg-[var(--rojo)] hover:bg-red-700 text-white">Reservar</button>
+        </nav>
+
+        <!-- Menú móvil -->
+        <div class="md:hidden">
+          <button id="btn-mobile" aria-label="Abrir menú" class="p-2 rounded-md focus:outline-none">
+            <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-panel" class="md:hidden hidden bg-white/95 border-t border-gray-100 px-4 py-3 space-y-2">
+      <a href="#menu" class="block py-2">Menú</a>
+      <a href="#destacados" class="block py-2">Destacados</a>
+      <a href="#reservas" class="block py-2">Reservas</a>
+      <a href="#ubicacion" class="block py-2">Ubicación</a>
+      <a href="#contacto" class="block py-2">Contacto</a>
+    </div>
+  </header>
+
+  <main id="home" class="pt-20">
+
+    <!-- HERO -->
+    <section class="relative">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop" alt="mexican food" class="w-full h-[60vh] object-cover brightness-75" />
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="max-w-3xl text-center px-6 text-white">
+          <h1 class="text-5xl font-extrabold drop-shadow">El Sombrero Mexicano</h1>
+          <p class="mt-3 text-lg">Tacos, enchiladas y sabores tradicionales — hechos con corazón.</p>
+          <div class="mt-6 flex flex-col sm:flex-row items-center gap-4 justify-center">
+            <a href="#menu" class="px-6 py-3 border-2 border-white rounded-md hover:bg-white hover:text-[var(--verde)] transition">Ver Menú</a>
+            <a href="#reservas" class="px-6 py-3 bg-[var(--rojo)] rounded-md text-white hover:bg-red-700 transition">Reservar Mesa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTACADOS -->
+    <section id="destacados" class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-bold text-[var(--verde)] mb-4">Platos Destacados</h2>
+      <p class="text-gray-700 mb-6">Nuestros favoritos más pedidos por los clientes.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <article class="bg-white rounded-xl card-shadow overflow-hidden">
+          <img src="Viva México Tacos al Pastor (1).jpg" alt="Tacos al pastor" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="font-semibold">Tacos al Pastor</h3>
+            <p class="text-sm text-gray-600 mt-2">Tortillas con carne marinada, piña y salsa roja.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold text-[var(--rojo)]">$7.800</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl card-shadow overflow-hidden">
+          <img src="Vegetarian Enchiladas Verdes — Recipes for You (1).jpg" alt="Enchiladas verdes" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="font-semibold">Enchiladas Verdes</h3>
+            <p class="text-sm text-gray-600 mt-2">Pollo desmenuzado, salsa verde y crema fresca.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold text-[var(--rojo)]">$8.200</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl card-shadow overflow-hidden">
+          <img src="descargar (1) (1).jpg" alt="Guacamole" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="font-semibold">Guacamole con Totopos</h3>
+            <p class="text-sm text-gray-600 mt-2">Aguacate fresco, cebolla, tomate y limón.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold text-[var(--rojo)]">$5.500</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl card-shadow overflow-hidden">
+          <img src="Churros con chocolate 🍩🍫 (1).jpg" />
+          <div class="p-4">
+            <h3 class="font-semibold">Churros con Chocolate</h3>
+            <p class="text-sm text-gray-600 mt-2">Crujientes por fuera, suaves por dentro.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold text-[var(--rojo)]">$4.000</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MENÚ COMPLETO -->
+    <section id="menu" class="bg-gradient-to-b from-white to-white/90 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-[var(--verde)] mb-4">Menú</h2>
+        <p class="text-gray-700 mb-8">Explora nuestras categorías. Precios vigentes y descripciones claras.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Column 1 -->
+          <div class="space-y-6">
+            <div class="bg-white rounded-lg p-4 card-shadow">
+              <h3 class="text-xl font-semibold mb-2">Entradas</h3>
+              <ul class="space-y-3">
+                <li class="flex gap-4 items-center">
+                  <img src="The Best Restaurant-Style Salsa (1).jpg" class="h-16 w-16 rounded object-cover" alt="Totopos">
+                  <div class="flex-1">
+                    <strong>Totopos con Salsa</strong>
+                    <p class="text-sm text-gray-600">Totopos caseros con salsa roja y verde.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$2.200</span>
+                </li>
+
+                <li class="flex gap-4 items-center">
+                  <img src="descargar (2) (1).jpg" class="h-16 w-16 rounded object-cover" alt="Quesadilla">
+                  <div class="flex-1">
+                    <strong>Quesadilla de Queso</strong>
+                    <p class="text-sm text-gray-600">Queso derretido en tortilla de maíz.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$3.000</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 card-shadow">
+              <h3 class="text-xl font-semibold mb-2">Platos Principales</h3>
+              <ul class="space-y-3">
+                <li class="flex gap-4 items-center">
+                  <img src="Mexican Carne Asada Marinade - Easy DIY Recipes (1).jpg" class="h-16 w-16 rounded object-cover" alt="Carne Asada">
+                  <div class="flex-1">
+                    <strong>Carne Asada</strong>
+                    <p class="text-sm text-gray-600">Carne a la parrilla con guarnición de arroz.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$11.500</span>
+                </li>
+
+                <li class="flex gap-4 items-center">
+                  <img src="Mole Poblano Chicken – Rich, Smoky Mexican Independence Day Food (1).jpg" class="h-16 w-16 rounded object-cover" alt="Pollo Mole">
+                  <div class="flex-1">
+                    <strong>Pollo con Mole</strong>
+                    <p class="text-sm text-gray-600">Pollo bañado en mole tradicional.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$10.200</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="space-y-6">
+            <div class="bg-white rounded-lg p-4 card-shadow">
+              <h3 class="text-xl font-semibold mb-2">Tacos & Combos</h3>
+              <ul class="space-y-3">
+                <li class="flex gap-4 items-center">
+                  <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?q=80&w=200&auto=format&fit=crop" class="h-16 w-16 rounded object-cover" alt="Tacos">
+                  <div class="flex-1">
+                    <strong>Combo Tacos (3u)</strong>
+                    <p class="text-sm text-gray-600">Tres tacos a elección + guarnición.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$6.500</span>
+                </li>
+
+                <li class="flex gap-4 items-center">
+                  <img src="Cómo hacer un cóctel margarita_ Receta clásica (1).jpg" class="h-16 w-16 rounded object-cover" alt="Bebida">
+                  <div class="flex-1">
+                    <strong>Margarita Clásica</strong>
+                    <p class="text-sm text-gray-600">Tequila, triple sec y limón.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$4.500</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 card-shadow">
+              <h3 class="text-xl font-semibold mb-2">Postres & Bebidas</h3>
+              <ul class="space-y-3">
+                <li class="flex gap-4 items-center">
+                  <img src="Cómo hace flan de queso crema puertorriqueño, un postre muy fácil de preparar con un resultado muy cremoso_ Receta paso a paso_ (1).jpg" class="h-16 w-16 rounded object-cover" alt="Flan">
+                  <div class="flex-1">
+                    <strong>Flan Casero</strong>
+                    <p class="text-sm text-gray-600">Mostaza de caramelo y leche.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$3.200</span>
+                </li>
+                <li class="flex gap-4 items-center">
+                  <img src="Agua Fresca de Pepino con Limon - La Saucy Kitchen (1).jpg" class="h-16 w-16 rounded object-cover" alt="Agua fresca">
+                  <div class="flex-1">
+                    <strong>Agua Fresca</strong>
+                    <p class="text-sm text-gray-600">Jamaica o Horchata casera.</p>
+                  </div>
+                  <span class="font-bold text-[var(--rojo)]">$1.200</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="reservas" class="max-w-4xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-bold text-[var(--verde)] mb-4">Reservas</h2>
+      <p class="text-gray-700 mb-6">Reservá tu mesa en pocos pasos. Guardaremos la reserva en tu navegador (localStorage) como ejemplo.</p>
+
+      <form id="form-reserva" class="bg-white p-6 rounded-lg shadow space-y-4" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-700">Nombre completo</label>
+            <input required name="nombre" type="text" class="mt-1 block w-full bg-white border border-gray-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--verde)]" placeholder="Juan Pérez">
+          </div>
+
+          <div>
+            <label class="text-sm text-gray-700">Teléfono</label>
+            <input required name="telefono" type="tel" pattern="[0-9+\- ]{6,}" class="mt-1 block w-full bg-white border border-gray-200 rounded px-3 py-2" placeholder="+54 9 376 123 4567">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="text-sm text-gray-700">Fecha</label>
+            <input required name="fecha" type="date" class="mt-1 block w-full bg-white border border-gray-200 rounded px-3 py-2">
+          </div>
+
+          <div>
+            <label class="text-sm text-gray-700">Hora</label>
+            <input required name="hora" type="time" class="mt-1 block w-full bg-white border border-gray-200 rounded px-3 py-2">
+          </div>
+
+          <div>
+            <label class="text-sm text-gray-700">Personas</label>
+            <input required name="personas" type="number" min="1" max="20" value="2" class="mt-1 block w-full bg-white border border-gray-200 rounded px-3 py-2">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-700">Tipo de reserva</label>
+            <select name="tipo" class="mt-1 block w-full bg-white border border-gray-200 rounded px-3 py-2">
+              <option value="normal">Reserva Normal</option>
+              <option value="vip">Reserva VIP</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm text-gray-700">Notas</label>
+            <input name="notas" type="text" class="mt-1 block w-full bg-white border border-gray-200 rounded px-3 py-2" placeholder="Solicitudes especiales">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button type="submit" class="px-5 py-2 rounded bg-[var(--rojo)] text-white">Reservar</button>
+          <button type="button" id="btn-reset" class="px-4 py-2 rounded border border-gray-300">Limpiar</button>
+          <p id="form-msg" class="text-sm text-green-600 hidden"></p>
+        </div>
+      </form>
+
+      <p class="text-gray-500 mt-4 text-sm">* Recibirás una confirmación por teléfono. Las reservas VIP incluyen atención prioritaria y mesa reservada.</p>
+    </section>
+
+    <!-- UBICACIÓN Y MAPA -->
+    <section id="ubicacion" class="max-w-6xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div>
+          <h2 class="text-2xl font-bold text-[var(--verde)] mb-4">Ubicación & Horarios</h2>
+          <p class="text-gray-700 mb-4">Nos encontrás en Posadas — vení a probar nuestros platos o hacé tu pedido.</p>
+
+          <div class="bg-white p-4 rounded space-y-3 card-shadow">
+            <p><strong>Dirección:</strong> Av. Corrientes 2350, Posadas, Misiones</p>
+            <p><strong>Teléfono:</strong> +54 9 376 523-4053</p>
+            <p><strong>Horario:</strong></p>
+            <ul class="list-disc list-inside text-gray-700">
+              <li>Lunes a Viernes: 12:00 - 15:00 | 19:00 - 23:00</li>
+              <li>Sábados: 12:00 - 00:00</li>
+              <li>Domingos: 12:00 - 22:00</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="h-64 rounded overflow-hidden card-shadow">
+          <iframe
+            src="https://www.google.com/maps?q=Av.+Corrientes+2350+Posadas+Misiones&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / CONTACTO -->
+    <footer id="contacto" class="bg-[var(--verde)] text-white py-8 mt-12">
+      <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 text-white">
+        <div>
+          <h4 class="font-bold">El Sombrero Mexicano</h4>
+          <p class="text-sm mt-2">Sabores auténticos de México. Cocina casera y ambiente festivo.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold">Enlaces</h4>
+          <ul class="mt-2 space-y-1 text-sm">
+            <li><a href="#menu" class="hover:text-[var(--dorado)]">Menú</a></li>
+            <li><a href="#reservas" class="hover:text-[var(--dorado)]">Reservas</a></li>
+            <li><a href="#ubicacion" class="hover:text-[var(--dorado)]">Ubicación</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Contacto</h4>
+          <p class="text-sm mt-2">Tel: +54 9 376 523-4053</p>
+          <p class="text-sm">Email: contacto@elsombreromexicano.com</p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 mt-6 text-sm text-center border-t border-white/20 pt-4">
+        © <span id="anio"></span> El Sombrero Mexicano — Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <!-- BOTÓN WHATSAPP -->
+    <a id="whatsapp-btn" href="https://wa.me/5493765234053" target="_blank" rel="noopener" class="fixed right-5 bottom-5 z-50">
+      <div class="w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg pulse">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 11-7.6-12.3 8.38 8.38 0 013.8.9L21 3v9.5z" />
+        </svg>
+      </div>
+    </a>
+  </main>
+
+  <!-- SCRIPTS -->
+  <script>
+    // helpers
+    const q = s => document.querySelector(s);
+
+    // Mobile menu toggle
+    const btnMobile = q('#btn-mobile');
+    const panel = q('#mobile-panel');
+    const iconOpen = q('#icon-open');
+    const iconClose = q('#icon-close');
+    btnMobile?.addEventListener('click', () => {
+      panel.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    // CTA desktop scroll to reservas
+    q('#cta-desktop')?.addEventListener('click', () => {
+      q('#reservas').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Year
+    q('#anio').textContent = new Date().getFullYear();
+
+    // Reservation form handling (client-side) with localStorage
+    const form = q('#form-reserva');
+    const msg = q('#form-msg');
+    const resetBtn = q('#btn-reset');
+
+    function showMessage(text, success=true){
+      msg.textContent = text;
+      msg.classList.remove('hidden');
+      msg.classList.toggle('text-green-600', success);
+      msg.classList.toggle('text-red-600', !success);
+      setTimeout(()=> msg.classList.add('hidden'), 5000);
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const reserva = Object.fromEntries(data.entries());
+
+      // Basic validation
+      if(!reserva.nombre || !reserva.telefono || !reserva.fecha || !reserva.hora){
+        showMessage('Por favor completá todos los campos obligatorios.', false);
+        return;
+      }
+
+      // Save to localStorage
+      const reservas = JSON.parse(localStorage.getItem('reservas') || '[]');
+      reservas.push({ ...reserva, creado: new Date().toISOString() });
+      localStorage.setItem('reservas', JSON.stringify(reservas));
+
+      showMessage('Reserva guardada. Te llamaremos para confirmar.');
+      form.reset();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      showMessage('Formulario limpiado.', true);
+    });
+
+    // Close mobile panel when clicking link
+    panel?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        panel.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Smooth reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.remove('opacity-0', 'translate-y-6');
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('section').forEach(sec => {
+      sec.classList.add('opacity-0', 'translate-y-6', 'transition', 'duration-700');
+      observer.observe(sec);
+    });
+
+    // small accessibility: enable keyboard on whatsapp with Enter
+    const whatsappBtn = q('#whatsapp-btn');
+    whatsappBtn?.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') whatsappBtn.click();
+    });
+
+  </script>
+</body>
+</html>
